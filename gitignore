@@ -1,0 +1,41 @@
+# ============================
+# Greetfy - .gitignore
+# ============================
+
+# Folder hasil upload user (foto kartu, dll)
+# Jangan ikut di-push karena berisi data pribadi user
+uploads/
+/uploads/
+
+# File konfigurasi sensitif (kalau nanti ada)
+.env
+.env.local
+config.php
+secrets.json
+
+# File sistem operasi
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Folder/file editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Log files
+*.log
+error_log
+
+# Backup files
+*.bak
+*.old
+*~
+
+# Node modules (kalau nanti pakai npm/build tools)
+node_modules/
+
+# File zip/archive sementara
+*.zip
+*.tar.gz

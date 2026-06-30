@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Untukmu 💌</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        /* ── TEMA BIRTHDAY ── */
+        .theme-birthday { background: #fff9f0; background-image: radial-gradient(circle at 20% 30%, #fef9c3 0%, transparent 40%), radial-gradient(circle at 80% 70%, #fce7f3 0%, transparent 35%); }
+        .theme-birthday .pill-header  { background: #fce7f3; color: #be185d; border: 2px solid #f9a8d4; font-family: 'Fredoka', sans-serif; box-shadow: 0 4px 12px rgba(190,24,93,.15); }
+        .theme-birthday .journey-card { background: white; border-radius: 20px; box-shadow: 0 10px 35px rgba(190,24,93,.1); border: 3px solid #fce7f3; }
+        .theme-birthday .gallery-grid img { border-radius: 10px; }
+        .theme-birthday .btn-yes { background: linear-gradient(135deg, #ec4899, #be185d); color: white; border-radius: 50px; box-shadow: 0 4px 15px rgba(190,24,93,.35); }
+        .theme-birthday .btn-no  { background: #f1f5f9; color: #64748b; border-radius: 50px; }
+        .theme-birthday h3, .theme-birthday h2 { font-family: 'Fredoka', sans-serif; color: #be185d; }
+        .theme-birthday p { color: #374151; }
+
+        /* ── TEMA VALENTINE ── */
+        .theme-valentine { background: white; background-image: radial-gradient(circle at 30% 30%, #fce7f3 0%, transparent 40%), radial-gradient(circle at 70% 70%, #fef2f2 0%, transparent 40%), repeating-linear-gradient(transparent, transparent 20px, rgba(252,207,232,.2) 20px, rgba(252,207,232,.2) 40px), repeating-linear-gradient(90deg, transparent, transparent 20px, rgba(252,207,232,.2) 20px, rgba(252,207,232,.2) 40px); }
+        .theme-valentine .pill-header  { background: #fce7f3; color: #d32f2f; border: 2px solid #fca5a5; font-family: 'Fredoka', cursive; }
+        .theme-valentine .journey-card { background: white; border-radius: 20px; box-shadow: 0 10px 30px rgba(211,47,47,.1); border: 3px solid #fce7f3; }
+        .theme-valentine .gallery-grid img { border-radius: 10px; border: 3px solid #fce7f3; }
+        .theme-valentine .btn-yes { background: linear-gradient(135deg, #f43f5e, #d32f2f); color: white; border-radius: 50px; box-shadow: 0 4px 15px rgba(211,47,47,.35); }
+        .theme-valentine .btn-no  { background: #f8fafc; color: #64748b; border-radius: 50px; }
+        .theme-valentine h3, .theme-valentine h2 { font-family: 'Fredoka', sans-serif; color: #d32f2f; }
+
+        /* ── TEMA GRADUATION ── */
+        .theme-graduation { background: linear-gradient(160deg, #0f2027, #203a43, #2c5364); }
+        .theme-graduation .pill-header  { background: rgba(21,128,61,.3); color: #4ade80; border: 1px solid rgba(74,222,128,.4); backdrop-filter: blur(10px); }
+        .theme-graduation .journey-card { background: rgba(255,255,255,.08); border-radius: 16px; border: 1px solid rgba(255,255,255,.15); backdrop-filter: blur(10px); box-shadow: 0 20px 40px rgba(0,0,0,.4); }
+        .theme-graduation .gallery-grid img { border-radius: 8px; border: 2px solid rgba(74,222,128,.3); }
+        .theme-graduation .btn-yes { background: linear-gradient(135deg, #4ade80, #15803d); color: #0f2027; border-radius: 8px; font-weight: 800; box-shadow: 0 4px 15px rgba(74,222,128,.4); }
+        .theme-graduation .btn-no  { background: rgba(255,255,255,.12); color: #94a3b8; border-radius: 8px; }
+        .theme-graduation h3, .theme-graduation h2 { color: #4ade80; }
+        .theme-graduation p { color: #e2e8f0; }
+
+        /* ── AMBIENT PARTICLES ── */
+        .particle { position: fixed; pointer-events: none; z-index: 0; animation: rise 5s ease-in forwards; }
+        @keyframes rise { from { bottom: -40px; opacity: .7; } to { bottom: 110%; opacity: 0; } }
+        .star-pop { position: fixed; pointer-events: none; z-index: 0; animation: starPop 2s ease forwards; }
+        @keyframes starPop { 0%{opacity:0;transform:scale(0)} 50%{opacity:.8;transform:scale(1.2)} 100%{opacity:0;transform:scale(0)} }
+    </style>
+</head>
+<body id="mainBody">
+<main class="card-scene" id="mainScene">
+    <div class="pill-header" id="mainHeader">Loading...</div>
+    <div class="journey-card" id="cardWrapper">
+
+        <!-- Step 0: Cover — tombol "Ntar deh" dihapus -->
+        <div class="step active" id="step0">
+            <img id="coverGif" src="" class="cute-gif" alt="">
+            <div class="card-btns">
+                <button class="btn-yes" onclick="nextStep()">Buka ✨</button>
+            </div>
+        </div>
+
+        <!-- Step 1: Musik -->
+        <div class="step" id="step1">
+            <p style="font-weight:800; margin-bottom:14px; font-size:1.05rem;">🎵 Lagu Spesial Untukmu</p>
+            <div id="spotifyEmbed" style="width:100%;"></div>
+            <p style="font-size:.85rem; margin-top:12px; opacity:.75;">Lagu ini selalu mengingatkanku padamu...</p>
+            <div class="card-btns">
+                <button class="btn-yes" onclick="nextStep()">Lanjut ➔</button>
+            </div>
+        </div>
+
+        <!-- Step 2: Gallery -->
+        <div class="step" id="step2">
+            <p id="galleryLabel" style="font-weight:800; margin-bottom:12px; font-size:1rem;">📸 Kenangan Kita</p>
+            <div class="gallery-grid">
+                <img id="gImg1" src=""><img id="gImg2" src="">
+                <img id="gImg3" src=""><img id="gImg4" src="">
+            </div>
+            <div class="card-btns">
+                <button class="btn-yes" onclick="nextStep()">Lanjut ➔</button>
+            </div>
+        </div>
+
+        <!-- Step 3: Final -->
+        <div class="step" id="step3">
+            <img id="finalGif" src="" class="cute-gif" alt="">
+            <h3 id="finalText" style="margin-bottom:20px; font-size:1.1rem; line-height:1.4;"></h3>
+            <div class="card-btns" id="actionBtns" style="position:relative; height:48px; width:100%;">
+                <button class="btn-yes" id="btnYes">YES! 🥰</button>
+                <button class="btn-no"  id="btnNo">Tidak</button>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script>
+    // ── ASSETS ──
+    const GIF={"bday_cover": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTIwIDEyMCI+PHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNiIgZmlsbD0iI2VjNDg5OSIgb3BhY2l0eT0iMC4yIi8+PHRleHQgeD0iNjAiIHk9IjgxIiBmb250LXNpemU9IjYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7wn46CPC90ZXh0PjxhbmltYXRlVHJhbnNmb3JtIGF0dHJpYnV0ZU5hbWU9InRyYW5zZm9ybSIgdHlwZT0idHJhbnNsYXRlIiB2YWx1ZXM9IjAgMDswIC02OzAgMCIgZHVyPSIxLjFzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPjwvc3ZnPg==", "bday_final": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTIwIDEyMCI+PHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNiIgZmlsbD0iI2Y1OWUwYiIgb3BhY2l0eT0iMC4yIi8+PHRleHQgeD0iNjAiIHk9IjgxIiBmb250LXNpemU9IjYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7wn46JPC90ZXh0PjxhbmltYXRlVHJhbnNmb3JtIGF0dHJpYnV0ZU5hbWU9InRyYW5zZm9ybSIgdHlwZT0idHJhbnNsYXRlIiB2YWx1ZXM9IjAgMDswIC02OzAgMCIgZHVyPSIxLjFzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPjwvc3ZnPg==", "bday_success": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTIwIDEyMCI+PHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNiIgZmlsbD0iIzEwYjk4MSIgb3BhY2l0eT0iMC4yIi8+PHRleHQgeD0iNjAiIHk9IjgxIiBmb250LXNpemU9IjYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7wn6WzPC90ZXh0PjxhbmltYXRlVHJhbnNmb3JtIGF0dHJpYnV0ZU5hbWU9InRyYW5zZm9ybSIgdHlwZT0idHJhbnNsYXRlIiB2YWx1ZXM9IjAgMDswIC02OzAgMCIgZHVyPSIxLjFzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPjwvc3ZnPg==", "val_cover": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTIwIDEyMCI+PHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNiIgZmlsbD0iI2Y0M2Y1ZSIgb3BhY2l0eT0iMC4yIi8+PHRleHQgeD0iNjAiIHk9IjgxIiBmb250LXNpemU9IjYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7wn5KVPC90ZXh0PjxhbmltYXRlVHJhbnNmb3JtIGF0dHJpYnV0ZU5hbWU9InRyYW5zZm9ybSIgdHlwZT0idHJhbnNsYXRlIiB2YWx1ZXM9IjAgMDswIC02OzAgMCIgZHVyPSIxLjFzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPjwvc3ZnPg==", "val_final": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTIwIDEyMCI+PHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNiIgZmlsbD0iI2VjNDg5OSIgb3BhY2l0eT0iMC4yIi8+PHRleHQgeD0iNjAiIHk9IjgxIiBmb250LXNpemU9IjYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7wn6W6PC90ZXh0PjxhbmltYXRlVHJhbnNmb3JtIGF0dHJpYnV0ZU5hbWU9InRyYW5zZm9ybSIgdHlwZT0idHJhbnNsYXRlIiB2YWx1ZXM9IjAgMDswIC02OzAgMCIgZHVyPSIxLjFzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPjwvc3ZnPg==", "val_success": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTIwIDEyMCI+PHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNiIgZmlsbD0iI2Y0M2Y1ZSIgb3BhY2l0eT0iMC4yIi8+PHRleHQgeD0iNjAiIHk9IjgxIiBmb250LXNpemU9IjYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7wn6WwPC90ZXh0PjxhbmltYXRlVHJhbnNmb3JtIGF0dHJpYnV0ZU5hbWU9InRyYW5zZm9ybSIgdHlwZT0idHJhbnNsYXRlIiB2YWx1ZXM9IjAgMDswIC02OzAgMCIgZHVyPSIxLjFzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPjwvc3ZnPg==", "grad_cover": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTIwIDEyMCI+PHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNiIgZmlsbD0iIzRhZGU4MCIgb3BhY2l0eT0iMC4yIi8+PHRleHQgeD0iNjAiIHk9IjgxIiBmb250LXNpemU9IjYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7wn46TPC90ZXh0PjxhbmltYXRlVHJhbnNmb3JtIGF0dHJpYnV0ZU5hbWU9InRyYW5zZm9ybSIgdHlwZT0idHJhbnNsYXRlIiB2YWx1ZXM9IjAgMDswIC02OzAgMCIgZHVyPSIxLjFzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPjwvc3ZnPg==", "grad_final": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTIwIDEyMCI+PHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNiIgZmlsbD0iI2ZiYmYyNCIgb3BhY2l0eT0iMC4yIi8+PHRleHQgeD0iNjAiIHk9IjgxIiBmb250LXNpemU9IjYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7wn4+GPC90ZXh0PjxhbmltYXRlVHJhbnNmb3JtIGF0dHJpYnV0ZU5hbWU9InRyYW5zZm9ybSIgdHlwZT0idHJhbnNsYXRlIiB2YWx1ZXM9IjAgMDswIC02OzAgMCIgZHVyPSIxLjFzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPjwvc3ZnPg==", "grad_success": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTIwIDEyMCI+PHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNiIgZmlsbD0iI2E3OGJmYSIgb3BhY2l0eT0iMC4yIi8+PHRleHQgeD0iNjAiIHk9IjgxIiBmb250LXNpemU9IjYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7inKg8L3RleHQ+PGFuaW1hdGVUcmFuc2Zvcm0gYXR0cmlidXRlTmFtZT0idHJhbnNmb3JtIiB0eXBlPSJ0cmFuc2xhdGUiIHZhbHVlcz0iMCAwOzAgLTY7MCAwIiBkdXI9IjEuMXMiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIi8+PC9zdmc+"};
+    const DEFIMG={"bday": ["data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyODAiIGhlaWdodD0iMTgwIiB2aWV3Qm94PSIwIDAgMjgwIDE4MCI+PHJlY3Qgd2lkdGg9IjI4MCIgaGVpZ2h0PSIxODAiIGZpbGw9IiNlYzQ4OTkiIG9wYWNpdHk9IjAuMTgiLz48dGV4dCB4PSIxNDAiIHk9IjEwMCIgZm9udC1zaXplPSI0NCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+8J+OgjwvdGV4dD48dGV4dCB4PSIxNDAiIHk9IjE0NyIgZm9udC1zaXplPSIxMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzY2NiIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPlVwbG9hZCBmb3RvIDE8L3RleHQ+PC9zdmc+", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyODAiIGhlaWdodD0iMTgwIiB2aWV3Qm94PSIwIDAgMjgwIDE4MCI+PHJlY3Qgd2lkdGg9IjI4MCIgaGVpZ2h0PSIxODAiIGZpbGw9IiNmNTllMGIiIG9wYWNpdHk9IjAuMTgiLz48dGV4dCB4PSIxNDAiIHk9IjEwMCIgZm9udC1zaXplPSI0NCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+8J+OiDwvdGV4dD48dGV4dCB4PSIxNDAiIHk9IjE0NyIgZm9udC1zaXplPSIxMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzY2NiIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPlVwbG9hZCBmb3RvIDI8L3RleHQ+PC9zdmc+", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyODAiIGhlaWdodD0iMTgwIiB2aWV3Qm94PSIwIDAgMjgwIDE4MCI+PHJlY3Qgd2lkdGg9IjI4MCIgaGVpZ2h0PSIxODAiIGZpbGw9IiMxMGI5ODEiIG9wYWNpdHk9IjAuMTgiLz48dGV4dCB4PSIxNDAiIHk9IjEwMCIgZm9udC1zaXplPSI0NCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+8J+OiTwvdGV4dD48dGV4dCB4PSIxNDAiIHk9IjE0NyIgZm9udC1zaXplPSIxMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzY2NiIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPlVwbG9hZCBmb3RvIDM8L3RleHQ+PC9zdmc+", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyODAiIGhlaWdodD0iMTgwIiB2aWV3Qm94PSIwIDAgMjgwIDE4MCI+PHJlY3Qgd2lkdGg9IjI4MCIgaGVpZ2h0PSIxODAiIGZpbGw9IiM2MzY2ZjEiIG9wYWNpdHk9IjAuMTgiLz48dGV4dCB4PSIxNDAiIHk9IjEwMCIgZm9udC1zaXplPSI0NCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+8J+OgTwvdGV4dD48dGV4dCB4PSIxNDAiIHk9IjE0NyIgZm9udC1zaXplPSIxMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzY2NiIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPlVwbG9hZCBmb3RvIDQ8L3RleHQ+PC9zdmc+"], "val": ["data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyODAiIGhlaWdodD0iMTgwIiB2aWV3Qm94PSIwIDAgMjgwIDE4MCI+PHJlY3Qgd2lkdGg9IjI4MCIgaGVpZ2h0PSIxODAiIGZpbGw9IiNmNDNmNWUiIG9wYWNpdHk9IjAuMTgiLz48dGV4dCB4PSIxNDAiIHk9IjEwMCIgZm9udC1zaXplPSI0NCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+8J+SlTwvdGV4dD48dGV4dCB4PSIxNDAiIHk9IjE0NyIgZm9udC1zaXplPSIxMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzY2NiIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPlVwbG9hZCBmb3RvIDE8L3RleHQ+PC9zdmc+", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyODAiIGhlaWdodD0iMTgwIiB2aWV3Qm94PSIwIDAgMjgwIDE4MCI+PHJlY3Qgd2lkdGg9IjI4MCIgaGVpZ2h0PSIxODAiIGZpbGw9IiNlYzQ4OTkiIG9wYWNpdHk9IjAuMTgiLz48dGV4dCB4PSIxNDAiIHk9IjEwMCIgZm9udC1zaXplPSI0NCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+8J+MuTwvdGV4dD48dGV4dCB4PSIxNDAiIHk9IjE0NyIgZm9udC1zaXplPSIxMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzY2NiIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPlVwbG9hZCBmb3RvIDI8L3RleHQ+PC9zdmc+", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyODAiIGhlaWdodD0iMTgwIiB2aWV3Qm94PSIwIDAgMjgwIDE4MCI+PHJlY3Qgd2lkdGg9IjI4MCIgaGVpZ2h0PSIxODAiIGZpbGw9IiNmNDNmNWUiIG9wYWNpdHk9IjAuMTgiLz48dGV4dCB4PSIxNDAiIHk9IjEwMCIgZm9udC1zaXplPSI0NCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+8J+SjDwvdGV4dD48dGV4dCB4PSIxNDAiIHk9IjE0NyIgZm9udC1zaXplPSIxMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzY2NiIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPlVwbG9hZCBmb3RvIDM8L3RleHQ+PC9zdmc+", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyODAiIGhlaWdodD0iMTgwIiB2aWV3Qm94PSIwIDAgMjgwIDE4MCI+PHJlY3Qgd2lkdGg9IjI4MCIgaGVpZ2h0PSIxODAiIGZpbGw9IiNlYzQ4OTkiIG9wYWNpdHk9IjAuMTgiLz48dGV4dCB4PSIxNDAiIHk9IjEwMCIgZm9udC1zaXplPSI0NCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+8J+rtjwvdGV4dD48dGV4dCB4PSIxNDAiIHk9IjE0NyIgZm9udC1zaXplPSIxMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzY2NiIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPlVwbG9hZCBmb3RvIDQ8L3RleHQ+PC9zdmc+"], "grad": ["data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyODAiIGhlaWdodD0iMTgwIiB2aWV3Qm94PSIwIDAgMjgwIDE4MCI+PHJlY3Qgd2lkdGg9IjI4MCIgaGVpZ2h0PSIxODAiIGZpbGw9IiM0YWRlODAiIG9wYWNpdHk9IjAuMTgiLz48dGV4dCB4PSIxNDAiIHk9IjEwMCIgZm9udC1zaXplPSI0NCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+8J+OkzwvdGV4dD48dGV4dCB4PSIxNDAiIHk9IjE0NyIgZm9udC1zaXplPSIxMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzY2NiIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPlVwbG9hZCBmb3RvIDE8L3RleHQ+PC9zdmc+", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyODAiIGhlaWdodD0iMTgwIiB2aWV3Qm94PSIwIDAgMjgwIDE4MCI+PHJlY3Qgd2lkdGg9IjI4MCIgaGVpZ2h0PSIxODAiIGZpbGw9IiNmYmJmMjQiIG9wYWNpdHk9IjAuMTgiLz48dGV4dCB4PSIxNDAiIHk9IjEwMCIgZm9udC1zaXplPSI0NCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+8J+PhjwvdGV4dD48dGV4dCB4PSIxNDAiIHk9IjE0NyIgZm9udC1zaXplPSIxMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzY2NiIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPlVwbG9hZCBmb3RvIDI8L3RleHQ+PC9zdmc+", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyODAiIGhlaWdodD0iMTgwIiB2aWV3Qm94PSIwIDAgMjgwIDE4MCI+PHJlY3Qgd2lkdGg9IjI4MCIgaGVpZ2h0PSIxODAiIGZpbGw9IiM2MGE1ZmEiIG9wYWNpdHk9IjAuMTgiLz48dGV4dCB4PSIxNDAiIHk9IjEwMCIgZm9udC1zaXplPSI0NCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+8J+TnDwvdGV4dD48dGV4dCB4PSIxNDAiIHk9IjE0NyIgZm9udC1zaXplPSIxMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzY2NiIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPlVwbG9hZCBmb3RvIDM8L3RleHQ+PC9zdmc+", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyODAiIGhlaWdodD0iMTgwIiB2aWV3Qm94PSIwIDAgMjgwIDE4MCI+PHJlY3Qgd2lkdGg9IjI4MCIgaGVpZ2h0PSIxODAiIGZpbGw9IiNhNzhiZmEiIG9wYWNpdHk9IjAuMTgiLz48dGV4dCB4PSIxNDAiIHk9IjEwMCIgZm9udC1zaXplPSI0NCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+4pyoPC90ZXh0Pjx0ZXh0IHg9IjE0MCIgeT0iMTQ3IiBmb250LXNpemU9IjEzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNjY2IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+VXBsb2FkIGZvdG8gNDwvdGV4dD48L3N2Zz4="]};
+
+    // Path GIF lokal — file ada di assets/gif/
+    // Kalau mau ganti GIF, cukup replace file di folder assets/gif/ dengan nama yang sama
+    const GIF_LOCAL = {
+        bday_cover:    'assets/gif/birthday-cover.gif',
+        bday_final:    'assets/gif/birthday-final.gif',
+        bday_success:  'assets/gif/birthday-success.gif',
+        val_cover:     'assets/gif/valentine-cover.gif',
+        val_final:     'assets/gif/valentine-final.gif',
+        val_success:   'assets/gif/valentine-success.gif',
+        grad_cover:    'assets/gif/graduation-cover.gif',
+        grad_final:    'assets/gif/graduation-final.gif',
+        grad_success:  'assets/gif/graduation-success.gif',
+    };
+    function getGif(key) { return GIF_LOCAL[key] || GIF[key]; }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const p      = new URLSearchParams(window.location.search);
+        const theme  = p.get('theme') || 'valentine';
+        const type   = p.get('type')  || 'val';
+
+        document.getElementById('mainBody').className = 'theme-' + theme;
+
+        const coverSrc   = getGif(type + '_cover');
+        const finalSrc   = getGif(type + '_final');
+        const successSrc = getGif(type + '_success');
+
+        const intro     = p.get('intro') || 'Ada yang spesial untukmu ✨';
+        const qText     = p.get('q')     || 'Mau jadi milikku? 💖';
+        const spotifyID = p.get('spotify')|| '4O2N861eOnF9q8EtpH8IJu';
+
+        const galleryLabels = {
+            bday: '🎁 Momen-momen Bersamamu',
+            val:  '📸 Kenangan Kita Berdua',
+            grad: '🎓 Perjalananmu Selama Ini'
+        };
+        const pillTexts = [intro, '🎵 Khusus Untukmu', galleryLabels[type] || '📸 Galeri', 'Ada satu hal...'];
+
+        document.getElementById('mainHeader').textContent  = pillTexts[0];
+        document.getElementById('finalText').textContent   = qText;
+        document.getElementById('galleryLabel').textContent = galleryLabels[type] || '📸 Galeri';
+        document.getElementById('coverGif').src  = coverSrc;
+        document.getElementById('finalGif').src  = finalSrc;
+
+        // Foto: pakai URL dari param jika ada, fallback ke SVG placeholder
+        const defImgs = DEFIMG[type] || DEFIMG['val'];
+        for(let i=1; i<=4; i++){
+            const u = p.get('img'+i);
+            document.getElementById('gImg'+i).src = (u && u.startsWith('http')) ? u : defImgs[i-1];
+        }
+
+        // Spotify embed
+        document.getElementById('spotifyEmbed').innerHTML =
+            `<iframe style="border-radius:12px" `+
+            `src="https://open.spotify.com/embed/track/${encodeURIComponent(spotifyID)}?utm_source=generator" `+
+            `width="100%" height="152" frameBorder="0" allowfullscreen `+
+            `allow="autoplay;clipboard-write;encrypted-media;fullscreen;picture-in-picture" loading="lazy"></iframe>`;
+
+        // ── Ambient particles ──
+        if(theme==='valentine' || type==='val'){
+            const hts = ['❤️','💕','💗','💖','💓'];
+            setInterval(()=>{
+                const d=document.createElement('div');
+                d.className='particle'; d.textContent=hts[Math.floor(Math.random()*hts.length)];
+                d.style.cssText=`font-size:1.4rem;left:${Math.random()*90}%;animation-duration:${3+Math.random()*3}s;`;
+                document.body.appendChild(d); setTimeout(()=>d.remove(),6000);
+            },900);
+        }
+        if(theme==='birthday' || type==='bday'){
+            const bs=['🎈','🎉','🎊','⭐'];
+            setInterval(()=>{
+                const d=document.createElement('div');
+                d.className='particle'; d.textContent=bs[Math.floor(Math.random()*bs.length)];
+                d.style.cssText=`font-size:1.5rem;left:${Math.random()*90}%;animation-duration:5s;`;
+                document.body.appendChild(d); setTimeout(()=>d.remove(),5000);
+            },1200);
+        }
+        if(theme==='graduation' || type==='grad'){
+            const ss=['⭐','🌟','✨','🏆'];
+            setInterval(()=>{
+                const d=document.createElement('div');
+                d.className='star-pop'; d.textContent=ss[Math.floor(Math.random()*ss.length)];
+                d.style.cssText=`font-size:1rem;top:${Math.random()*80}%;left:${Math.random()*90}%;`;
+                document.body.appendChild(d); setTimeout(()=>d.remove(),2000);
+            },1500);
+        }
+
+        // ── Step navigation ──
+        let cur = 0;
+        window.nextStep = function() {
+            document.getElementById('step'+cur).classList.remove('active');
+            cur++;
+            if(cur < 4){
+                document.getElementById('step'+cur).classList.add('active');
+                document.getElementById('mainHeader').textContent = pillTexts[cur];
+            }
+        };
+
+        // ── Runaway "Tidak" button ──
+        const btnYes = document.getElementById('btnYes');
+        const btnNo  = document.getElementById('btnNo');
+        const runAway = () => {
+            btnNo.style.position = 'fixed';
+            btnNo.style.left = Math.max(10, Math.floor(Math.random()*(window.innerWidth  - btnNo.offsetWidth  - 20))) + 'px';
+            btnNo.style.top  = Math.max(10, Math.floor(Math.random()*(window.innerHeight - btnNo.offsetHeight - 20))) + 'px';
+            btnNo.style.zIndex = '9999';
+        };
+        btnNo.addEventListener('mouseover',  runAway);
+        btnNo.addEventListener('touchstart', e => { e.preventDefault(); runAway(); });
+        btnNo.addEventListener('click',      e => { e.preventDefault(); runAway(); });
+
+        // ── YES button ──
+        btnYes.addEventListener('click', () => {
+            document.getElementById('mainHeader').textContent =
+                type==='bday'? 'Makasih udah ada! 🥳' :
+                type==='grad'? 'Selamat! Kamu luar biasa! 🎓' : 'Yayyy! 🥰';
+            document.getElementById('finalGif').src = successSrc;
+            document.getElementById('finalText').textContent =
+                type==='bday'? 'Semoga harimu penuh kebahagiaan! 🎉' :
+                type==='grad'? 'Selamat LULUS! Perjuanganmu terbayar! 🎉' :
+                'Aku tahu kamu pasti bilang iya! 💖';
+            document.getElementById('actionBtns').style.display = 'none';
+
+            const colors =
+                type==='bday'? ['#ec4899','#fbbf24','#34d399','#60a5fa'] :
+                type==='grad'? ['#4ade80','#fbbf24','#ffffff','#a3e635'] :
+                               ['#f43f5e','#ec4899','#fb7185','#fda4af'];
+            const end = Date.now() + 3000;
+            (function burst(){
+                if(Date.now()>end) return;
+                const tc = 50*((end-Date.now())/3000);
+                confetti({particleCount:tc, angle:60,  spread:55, origin:{x:0}, colors});
+                confetti({particleCount:tc, angle:120, spread:55, origin:{x:1}, colors});
+                requestAnimationFrame(burst);
+            })();
+        });
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buat Kartu - Greetfy</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .payment-notice {
+            background: #fffbeb;
+            border: 1px solid #fef3c7;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 0.85rem;
+            color: #92400e;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .price-tag {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #d32f2f;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .upload-group {
+            margin-bottom: 12px;
+        }
+
+        .upload-input {
+            display: none;
+        }
+
+        .upload-ui {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 10px;
+            border: 2px dashed #cbd5e1;
+            border-radius: 8px;
+            background: #f8fafc;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .upload-ui:hover {
+            border-color: #d32f2f;
+            background: #fef2f2;
+        }
+
+        .upload-thumb {
+            width: 50px;
+            height: 50px;
+            border-radius: 6px;
+            object-fit: cover;
+            background: #e2e8f0;
+            border: 1px solid #cbd5e1;
+            flex-shrink: 0;
+        }
+
+        .upload-text {
+            flex: 1;
+            font-weight: 600;
+            color: #475569;
+            font-size: 0.85rem;
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.8);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            height: 85vh;
+            background: #fff;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+            animation: scaleIn 0.3s ease;
+            border: 6px solid #1e293b;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ef4444;
+            color: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 1000;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #iframePreview {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: #f8fafc;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .btn-preview {
+            padding: 8px 12px;
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: #334155;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* LOGO SLOT */
+        .logo-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            object-fit: contain;
+            border: 2px solid #fee2e2;
+        }
+
+        .logo-icon-placeholder {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #fee2e2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            border: 2px dashed #fca5a5;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .logo-icon-placeholder:hover {
+            background: #fef2f2;
+        }
+
+        /* CARD TYPE TABS */
+        .type-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .type-tab {
+            padding: 10px 6px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: center;
+            background: white;
+            transition: 0.2s;
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .type-tab span.icon {
+            font-size: 1.4rem;
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .type-tab span.lbl {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #475569;
+            display: block;
+        }
+
+        .type-tab.sel-bday {
+            border-color: #be185d;
+            background: #fce7f3;
+        }
+
+        .type-tab.sel-val {
+            border-color: #d32f2f;
+            background: #fef2f2;
+        }
+
+        .type-tab.sel-grad {
+            border-color: #15803d;
+            background: #dcfce7;
+        }
+    </style>
+</head>
+
+<body class="dashboard-bg">
+    <div class="container">
+        <nav class="nav-pro">
+            <!-- LOGO: kalau sudah punya logo, ganti src di bawah ke "assets/img/logo.png" -->
+            <a href="index.html" class="logo-wrap">
+                <img src="assets/img/logo-dummy.jpg" alt="Greetfy Logo"
+                    style="width:48px; height:48px; border-radius:12px; object-fit:contain;"
+                    onerror="this.style.display='none'">
+                <span class="logo" style="text-decoration:none;">Greetfy</span>
+            </a>
+        </nav>
+        <main class="dashboard-grid">
+            <aside class="panel" style="max-height: 85vh; overflow-y: auto;">
+                <h3 style="margin-bottom: 5px; font-family: 'Fredoka';">Buat Kartu Premium</h3>
+                <span class="price-tag">Rp 15.000 / Kartu</span>
+                <div class="payment-notice"><span>💡</span>
+                    <p>Link otomatis aktif setelah pembayaran berhasil.</p>
+                </div>
+
+                <!-- STEP 1: JENIS KARTU -->
+                <h3 style="margin-bottom: 12px; font-size: 0.95rem;">1. Jenis Kartu</h3>
+                <div class="type-tabs">
+                    <button class="type-tab sel-bday" data-type="bday" onclick="pickType('bday',this)">
+                        <span class="icon">🎂</span><span class="lbl">Ulang Tahun</span>
+                    </button>
+                    <button class="type-tab" data-type="val" onclick="pickType('val',this)">
+                        <span class="icon">💕</span><span class="lbl">Valentine</span>
+                    </button>
+                    <button class="type-tab" data-type="grad" onclick="pickType('grad',this)">
+                        <span class="icon">🎓</span><span class="lbl">Wisuda</span>
+                    </button>
+                </div>
+
+                <!-- STEP 2: TEMA -->
+                <h3 style="margin-bottom: 15px; font-size: 0.95rem;">2. Pilih Tema</h3>
+                <div class="theme-grid" id="themeGrid"></div>
+
+                <!-- STEP 3: KONTEN -->
+                <h3 style="margin: 20px 0 15px; font-size: 0.95rem;">3. Isi Konten</h3>
+
+                <div class="form-group">
+                    <label id="lbIntro">Pertanyaan Pembuka</label>
+                    <input type="text" id="inpIntro" value="Ada hadiah spesial buat kamu! 🎂✨">
+                </div>
+                <div class="form-group">
+                    <label>Spotify Track ID</label>
+                    <input type="text" id="inpSpotify" value="4O2N861eOnF9q8EtpH8IJu">
+                </div>
+
+                <div class="form-group">
+                    <label>Galeri (Upload 4 Foto)</label>
+                    <div class="upload-group">
+                        <input type="file" id="file1" class="upload-input" accept="image/*"
+                            onchange="handleUpload(event, 1)">
+                        <label for="file1" class="upload-ui">
+                            <img id="thumb1" class="upload-thumb">
+                            <div class="upload-text" id="uploadText1">📸 Pilih Foto 1</div>
+                        </label>
+                        <input type="hidden" id="imgUrl1" value="">
+                    </div>
+                    <div class="upload-group">
+                        <input type="file" id="file2" class="upload-input" accept="image/*"
+                            onchange="handleUpload(event, 2)">
+                        <label for="file2" class="upload-ui">
+                            <img id="thumb2" class="upload-thumb">
+                            <div class="upload-text" id="uploadText2">📸 Pilih Foto 2</div>
+                        </label>
+                        <input type="hidden" id="imgUrl2" value="">
+                    </div>
+                    <div class="upload-group">
+                        <input type="file" id="file3" class="upload-input" accept="image/*"
+                            onchange="handleUpload(event, 3)">
+                        <label for="file3" class="upload-ui">
+                            <img id="thumb3" class="upload-thumb">
+                            <div class="upload-text" id="uploadText3">📸 Pilih Foto 3</div>
+                        </label>
+                        <input type="hidden" id="imgUrl3" value="">
+                    </div>
+                    <div class="upload-group">
+                        <input type="file" id="file4" class="upload-input" accept="image/*"
+                            onchange="handleUpload(event, 4)">
+                        <label for="file4" class="upload-ui">
+                            <img id="thumb4" class="upload-thumb">
+                            <div class="upload-text" id="uploadText4">📸 Pilih Foto 4</div>
+                        </label>
+                        <input type="hidden" id="imgUrl4" value="">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label id="lbFinal">Ucapan / Pertanyaan Akhir</label>
+                    <input type="text" id="inpQ" value="Selamat Ulang Tahun! Semoga semua impianmu terwujud! 🎉">
+                </div>
+                <button id="payBtn"
+                    style="background:#d32f2f; color:white; padding:18px; width:100%; border:none; border-radius:8px; font-weight:800; cursor:pointer; margin-top:10px; font-size:1.1rem; transition: 0.3s;">💳
+                    BAYAR SEKARANG</button>
+            </aside>
+
+            <!-- PREVIEW -->
+            <section class="card-scene theme-picnic" id="previewArea"
+                style="border-radius: 12px; border: 4px solid #fff; box-shadow: 0 10px 30px rgba(0,0,0,0.1); min-height: 600px; display: flex; flex-direction: column; padding-top: 40px;">
+                <div class="pill-header" id="pPill">Ada hadiah spesial buat kamu! 🎂✨</div>
+                <div class="journey-card" style="margin-bottom: 20px;">
+                    <div class="step active">
+                        <img id="builderCoverGif" src="" class="cute-gif" alt="Cover GIF">
+                        <!-- Tombol ntar deh dihapus, cukup satu tombol -->
+                        <div class="card-btns"><button class="btn-yes">Buka ✨</button></div>
+                    </div>
+                </div>
+                <div class="journey-card" style="padding: 15px;">
+                    <h3 id="galleryLabel" style="font-family:'Fredoka'; font-size: 1rem; margin-bottom:10px;">🎁 Galeri
+                        Kenangan</h3>
+                    <div class="gallery-grid" style="margin-bottom: 0;">
+                        <img id="gImg1" src="" style="border-radius:8px;">
+                        <img id="gImg2" src="" style="border-radius:8px;">
+                        <img id="gImg3" src="" style="border-radius:8px;">
+                        <img id="gImg4" src="" style="border-radius:8px;">
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="previewModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">✖</button>
+            <iframe id="iframePreview" src=""></iframe>
+        </div>
+    </div>
+
+    <script>
+        const SERVICE_ID = 'webcard';
+        const IMGBB_API_KEY = 'd369eb3f07a0473ce3678fb7b2f4f224';
+
+        // ── ASSETS (SVG embedded, 100% offline, tidak bergantung CDN) ──
+        const GIF = { "bday_cover": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTIwIDEyMCI+PHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNiIgZmlsbD0iI2VjNDg5OSIgb3BhY2l0eT0iMC4yIi8+PHRleHQgeD0iNjAiIHk9IjgxIiBmb250LXNpemU9IjYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7wn46CPC90ZXh0PjxhbmltYXRlVHJhbnNmb3JtIGF0dHJpYnV0ZU5hbWU9InRyYW5zZm9ybSIgdHlwZT0idHJhbnNsYXRlIiB2YWx1ZXM9IjAgMDswIC02OzAgMCIgZHVyPSIxLjFzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPjwvc3ZnPg==", "bday_final": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTIwIDEyMCI+PHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNiIgZmlsbD0iI2Y1OWUwYiIgb3BhY2l0eT0iMC4yIi8+PHRleHQgeD0iNjAiIHk9IjgxIiBmb250LXNpemU9IjYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7wn46JPC90ZXh0PjxhbmltYXRlVHJhbnNmb3JtIGF0dHJpYnV0ZU5hbWU9InRyYW5zZm9ybSIgdHlwZT0idHJhbnNsYXRlIiB2YWx1ZXM9IjAgMDswIC02OzAgMCIgZHVyPSIxLjFzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPjwvc3ZnPg==", "bday_success": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTIwIDEyMCI+PHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNiIgZmlsbD0iIzEwYjk4MSIgb3BhY2l0eT0iMC4yIi8+PHRleHQgeD0iNjAiIHk9IjgxIiBmb250LXNpemU9IjYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7wn6WzPC90ZXh0PjxhbmltYXRlVHJhbnNmb3JtIGF0dHJpYnV0ZU5hbWU9InRyYW5zZm9ybSIgdHlwZT0idHJhbnNsYXRlIiB2YWx1ZXM9IjAgMDswIC02OzAgMCIgZHVyPSIxLjFzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPjwvc3ZnPg==", "val_cover": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTIwIDEyMCI+PHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNiIgZmlsbD0iI2Y0M2Y1ZSIgb3BhY2l0eT0iMC4yIi8+PHRleHQgeD0iNjAiIHk9IjgxIiBmb250LXNpemU9IjYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7wn5KVPC90ZXh0PjxhbmltYXRlVHJhbnNmb3JtIGF0dHJpYnV0ZU5hbWU9InRyYW5zZm9ybSIgdHlwZT0idHJhbnNsYXRlIiB2YWx1ZXM9IjAgMDswIC02OzAgMCIgZHVyPSIxLjFzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPjwvc3ZnPg==", "val_final": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTIwIDEyMCI+PHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNiIgZmlsbD0iI2VjNDg5OSIgb3BhY2l0eT0iMC4yIi8+PHRleHQgeD0iNjAiIHk9IjgxIiBmb250LXNpemU9IjYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7wn6W6PC90ZXh0PjxhbmltYXRlVHJhbnNmb3JtIGF0dHJpYnV0ZU5hbWU9InRyYW5zZm9ybSIgdHlwZT0idHJhbnNsYXRlIiB2YWx1ZXM9IjAgMDswIC02OzAgMCIgZHVyPSIxLjFzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPjwvc3ZnPg==", "val_success": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTIwIDEyMCI+PHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNiIgZmlsbD0iI2Y0M2Y1ZSIgb3BhY2l0eT0iMC4yIi8+PHRleHQgeD0iNjAiIHk9IjgxIiBmb250LXNpemU9IjYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7wn6WwPC90ZXh0PjxhbmltYXRlVHJhbnNmb3JtIGF0dHJpYnV0ZU5hbWU9InRyYW5zZm9ybSIgdHlwZT0idHJhbnNsYXRlIiB2YWx1ZXM9IjAgMDswIC02OzAgMCIgZHVyPSIxLjFzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPjwvc3ZnPg==", "grad_cover": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTIwIDEyMCI+PHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNiIgZmlsbD0iIzRhZGU4MCIgb3BhY2l0eT0iMC4yIi8+PHRleHQgeD0iNjAiIHk9IjgxIiBmb250LXNpemU9IjYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7wn46TPC90ZXh0PjxhbmltYXRlVHJhbnNmb3JtIGF0dHJpYnV0ZU5hbWU9InRyYW5zZm9ybSIgdHlwZT0idHJhbnNsYXRlIiB2YWx1ZXM9IjAgMDswIC02OzAgMCIgZHVyPSIxLjFzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPjwvc3ZnPg==", "grad_final": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTIwIDEyMCI+PHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNiIgZmlsbD0iI2ZiYmYyNCIgb3BhY2l0eT0iMC4yIi8+PHRleHQgeD0iNjAiIHk9IjgxIiBmb250LXNpemU9IjYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7wn4+GPC90ZXh0PjxhbmltYXRlVHJhbnNmb3JtIGF0dHJpYnV0ZU5hbWU9InRyYW5zZm9ybSIgdHlwZT0idHJhbnNsYXRlIiB2YWx1ZXM9IjAgMDswIC02OzAgMCIgZHVyPSIxLjFzIiByZXBlYXRDb3VudD0iaW5kZWZpbml0ZSIvPjwvc3ZnPg==", "grad_success": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTIwIDEyMCI+PHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNiIgZmlsbD0iI2E3OGJmYSIgb3BhY2l0eT0iMC4yIi8+PHRleHQgeD0iNjAiIHk9IjgxIiBmb250LXNpemU9IjYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7inKg8L3RleHQ+PGFuaW1hdGVUcmFuc2Zvcm0gYXR0cmlidXRlTmFtZT0idHJhbnNmb3JtIiB0eXBlPSJ0cmFuc2xhdGUiIHZhbHVlcz0iMCAwOzAgLTY7MCAwIiBkdXI9IjEuMXMiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIi8+PC9zdmc+" };
+        const DEFIMG = { "bday": ["data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyODAiIGhlaWdodD0iMTgwIiB2aWV3Qm94PSIwIDAgMjgwIDE4MCI+PHJlY3Qgd2lkdGg9IjI4MCIgaGVpZ2h0PSIxODAiIGZpbGw9IiNlYzQ4OTkiIG9wYWNpdHk9IjAuMTgiLz48dGV4dCB4PSIxNDAiIHk9IjEwMCIgZm9udC1zaXplPSI0NCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+8J+OgjwvdGV4dD48dGV4dCB4PSIxNDAiIHk9IjE0NyIgZm9udC1zaXplPSIxMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzY2NiIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPlVwbG9hZCBmb3RvIDE8L3RleHQ+PC9zdmc+", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyODAiIGhlaWdodD0iMTgwIiB2aWV3Qm94PSIwIDAgMjgwIDE4MCI+PHJlY3Qgd2lkdGg9IjI4MCIgaGVpZ2h0PSIxODAiIGZpbGw9IiNmNTllMGIiIG9wYWNpdHk9IjAuMTgiLz48dGV4dCB4PSIxNDAiIHk9IjEwMCIgZm9udC1zaXplPSI0NCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+8J+OiDwvdGV4dD48dGV4dCB4PSIxNDAiIHk9IjE0NyIgZm9udC1zaXplPSIxMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzY2NiIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPlVwbG9hZCBmb3RvIDI8L3RleHQ+PC9zdmc+", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyODAiIGhlaWdodD0iMTgwIiB2aWV3Qm94PSIwIDAgMjgwIDE4MCI+PHJlY3Qgd2lkdGg9IjI4MCIgaGVpZ2h0PSIxODAiIGZpbGw9IiMxMGI5ODEiIG9wYWNpdHk9IjAuMTgiLz48dGV4dCB4PSIxNDAiIHk9IjEwMCIgZm9udC1zaXplPSI0NCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+8J+OiTwvdGV4dD48dGV4dCB4PSIxNDAiIHk9IjE0NyIgZm9udC1zaXplPSIxMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzY2NiIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPlVwbG9hZCBmb3RvIDM8L3RleHQ+PC9zdmc+", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyODAiIGhlaWdodD0iMTgwIiB2aWV3Qm94PSIwIDAgMjgwIDE4MCI+PHJlY3Qgd2lkdGg9IjI4MCIgaGVpZ2h0PSIxODAiIGZpbGw9IiM2MzY2ZjEiIG9wYWNpdHk9IjAuMTgiLz48dGV4dCB4PSIxNDAiIHk9IjEwMCIgZm9udC1zaXplPSI0NCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+8J+OgTwvdGV4dD48dGV4dCB4PSIxNDAiIHk9IjE0NyIgZm9udC1zaXplPSIxMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzY2NiIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPlVwbG9hZCBmb3RvIDQ8L3RleHQ+PC9zdmc+"], "val": ["data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyODAiIGhlaWdodD0iMTgwIiB2aWV3Qm94PSIwIDAgMjgwIDE4MCI+PHJlY3Qgd2lkdGg9IjI4MCIgaGVpZ2h0PSIxODAiIGZpbGw9IiNmNDNmNWUiIG9wYWNpdHk9IjAuMTgiLz48dGV4dCB4PSIxNDAiIHk9IjEwMCIgZm9udC1zaXplPSI0NCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+8J+SlTwvdGV4dD48dGV4dCB4PSIxNDAiIHk9IjE0NyIgZm9udC1zaXplPSIxMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzY2NiIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPlVwbG9hZCBmb3RvIDE8L3RleHQ+PC9zdmc+", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyODAiIGhlaWdodD0iMTgwIiB2aWV3Qm94PSIwIDAgMjgwIDE4MCI+PHJlY3Qgd2lkdGg9IjI4MCIgaGVpZ2h0PSIxODAiIGZpbGw9IiNlYzQ4OTkiIG9wYWNpdHk9IjAuMTgiLz48dGV4dCB4PSIxNDAiIHk9IjEwMCIgZm9udC1zaXplPSI0NCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+8J+MuTwvdGV4dD48dGV4dCB4PSIxNDAiIHk9IjE0NyIgZm9udC1zaXplPSIxMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzY2NiIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPlVwbG9hZCBmb3RvIDI8L3RleHQ+PC9zdmc+", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyODAiIGhlaWdodD0iMTgwIiB2aWV3Qm94PSIwIDAgMjgwIDE4MCI+PHJlY3Qgd2lkdGg9IjI4MCIgaGVpZ2h0PSIxODAiIGZpbGw9IiNmNDNmNWUiIG9wYWNpdHk9IjAuMTgiLz48dGV4dCB4PSIxNDAiIHk9IjEwMCIgZm9udC1zaXplPSI0NCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+8J+SjDwvdGV4dD48dGV4dCB4PSIxNDAiIHk9IjE0NyIgZm9udC1zaXplPSIxMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzY2NiIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPlVwbG9hZCBmb3RvIDM8L3RleHQ+PC9zdmc+", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyODAiIGhlaWdodD0iMTgwIiB2aWV3Qm94PSIwIDAgMjgwIDE4MCI+PHJlY3Qgd2lkdGg9IjI4MCIgaGVpZ2h0PSIxODAiIGZpbGw9IiNlYzQ4OTkiIG9wYWNpdHk9IjAuMTgiLz48dGV4dCB4PSIxNDAiIHk9IjEwMCIgZm9udC1zaXplPSI0NCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+8J+rtjwvdGV4dD48dGV4dCB4PSIxNDAiIHk9IjE0NyIgZm9udC1zaXplPSIxMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzY2NiIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPlVwbG9hZCBmb3RvIDQ8L3RleHQ+PC9zdmc+"], "grad": ["data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyODAiIGhlaWdodD0iMTgwIiB2aWV3Qm94PSIwIDAgMjgwIDE4MCI+PHJlY3Qgd2lkdGg9IjI4MCIgaGVpZ2h0PSIxODAiIGZpbGw9IiM0YWRlODAiIG9wYWNpdHk9IjAuMTgiLz48dGV4dCB4PSIxNDAiIHk9IjEwMCIgZm9udC1zaXplPSI0NCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+8J+OkzwvdGV4dD48dGV4dCB4PSIxNDAiIHk9IjE0NyIgZm9udC1zaXplPSIxMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzY2NiIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPlVwbG9hZCBmb3RvIDE8L3RleHQ+PC9zdmc+", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyODAiIGhlaWdodD0iMTgwIiB2aWV3Qm94PSIwIDAgMjgwIDE4MCI+PHJlY3Qgd2lkdGg9IjI4MCIgaGVpZ2h0PSIxODAiIGZpbGw9IiNmYmJmMjQiIG9wYWNpdHk9IjAuMTgiLz48dGV4dCB4PSIxNDAiIHk9IjEwMCIgZm9udC1zaXplPSI0NCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+8J+PhjwvdGV4dD48dGV4dCB4PSIxNDAiIHk9IjE0NyIgZm9udC1zaXplPSIxMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzY2NiIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPlVwbG9hZCBmb3RvIDI8L3RleHQ+PC9zdmc+", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyODAiIGhlaWdodD0iMTgwIiB2aWV3Qm94PSIwIDAgMjgwIDE4MCI+PHJlY3Qgd2lkdGg9IjI4MCIgaGVpZ2h0PSIxODAiIGZpbGw9IiM2MGE1ZmEiIG9wYWNpdHk9IjAuMTgiLz48dGV4dCB4PSIxNDAiIHk9IjEwMCIgZm9udC1zaXplPSI0NCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+8J+TnDwvdGV4dD48dGV4dCB4PSIxNDAiIHk9IjE0NyIgZm9udC1zaXplPSIxMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzY2NiIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPlVwbG9hZCBmb3RvIDM8L3RleHQ+PC9zdmc+", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyODAiIGhlaWdodD0iMTgwIiB2aWV3Qm94PSIwIDAgMjgwIDE4MCI+PHJlY3Qgd2lkdGg9IjI4MCIgaGVpZ2h0PSIxODAiIGZpbGw9IiNhNzhiZmEiIG9wYWNpdHk9IjAuMTgiLz48dGV4dCB4PSIxNDAiIHk9IjEwMCIgZm9udC1zaXplPSI0NCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+4pyoPC90ZXh0Pjx0ZXh0IHg9IjE0MCIgeT0iMTQ3IiBmb250LXNpemU9IjEzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNjY2IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+VXBsb2FkIGZvdG8gNDwvdGV4dD48L3N2Zz4="] };
+
+
+        // ── CONFIG PER JENIS KARTU ──
+        const TYPE_CFG = {
+            bday: {
+                intro: 'Ada hadiah spesial buat kamu! 🎂✨',
+                q: 'Selamat Ulang Tahun! Semoga semua impianmu terwujud! 🎉',
+                lbIntro: 'Pertanyaan Pembuka',
+                lbFinal: 'Ucapan Ulang Tahun',
+                gallery: '🎁 Momen-momen Bersamamu',
+            },
+            val: {
+                intro: 'Ada sesuatu yang ingin aku sampaikan... 💕',
+                q: "Happy Valentine's Day! Will you be mine? 💖",
+                lbIntro: 'Pesan Pembuka',
+                lbFinal: 'Pertanyaan Romantis',
+                gallery: '📸 Kenangan Kita Berdua',
+            },
+            grad: {
+                intro: 'Untuk pejuang yang akhirnya berhasil! 🎓',
+                q: 'Selamat Wisuda! Perjuanganmu berbuah hasil. Proud of you! 🏆',
+                lbIntro: 'Pesan Pembuka',
+                lbFinal: 'Ucapan Wisuda',
+                gallery: '🎓 Perjalananmu Selama Ini',
+            }
+        };
+
+        // Path GIF lokal — file ada di assets/gif/
+        // Kalau mau ganti GIF, cukup replace file di folder assets/gif/ dengan nama yang sama
+        const GIF_LOCAL = {
+            bday_cover: 'assets/gif/birthday-cover.gif',
+            bday_final: 'assets/gif/birthday-final.gif',
+            bday_success: 'assets/gif/birthday-success.gif',
+            val_cover: 'assets/gif/valentine-cover.gif',
+            val_final: 'assets/gif/valentine-final.gif',
+            val_success: 'assets/gif/valentine-success.gif',
+            grad_cover: 'assets/gif/graduation-cover.gif',
+            grad_final: 'assets/gif/graduation-final.gif',
+            grad_success: 'assets/gif/graduation-success.gif',
+        };
+        function getGif(key) { return GIF_LOCAL[key] || GIF[key]; }
+        function getDefImgs(type) { return DEFIMG[type]; }
+
+        // ── STATE ──
+        let curType = 'bday';
+        let curTheme = 'picnic';
+        let uploadedImgs = { 1: '', 2: '', 3: '', 4: '' };
+
+        const themes = [
+            { id: 'picnic', name: 'The Picnic', desc: 'Gingham — Ceria & Imut', emoji: '🧺' },
+            { id: 'midnight', name: 'The Midnight', desc: 'Dark Neon — Keren', emoji: '🌙' },
+            { id: 'retro', name: 'The Retro', desc: 'Vintage Paper — Klasik', emoji: '🕰️' }
+        ];
+
+        // ── RENDER THEMES ──
+        function renderThemes() {
+            const tg = document.getElementById('themeGrid');
+            tg.innerHTML = '';
+            themes.forEach(t => {
+                const card = document.createElement('div');
+                card.className = 'theme-card ' + (curTheme === t.id ? 'active' : '');
+                card.innerHTML = `
+                    <div style="flex:1;" onclick="pickTheme('${t.id}')">
+                        <h4>${t.emoji} ${t.name}</h4>
+                        <p style="font-size:0.78rem;color:#64748b;margin:0;">${t.desc}</p>
+                    </div>
+                    <button class="btn-preview" onclick="openPreview('${t.id}',event)">👁️ Preview</button>
+                `;
+                tg.appendChild(card);
+            });
+        }
+
+        function pickTheme(id) {
+            curTheme = id;
+            renderThemes();
+            document.getElementById('previewArea').className = `card-scene theme-${id}`;
+        }
+
+        // ── PICK TYPE ──
+        function pickType(type, btn) {
+            curType = type;
+            // update tab styles
+            document.querySelectorAll('.type-tab').forEach(b => {
+                b.className = 'type-tab';
+                if (b === btn) b.classList.add('sel-' + type);
+            });
+            const cfg = TYPE_CFG[type];
+            document.getElementById('inpIntro').value = cfg.intro;
+            document.getElementById('inpQ').value = cfg.q;
+            document.getElementById('lbIntro').textContent = cfg.lbIntro;
+            document.getElementById('lbFinal').textContent = cfg.lbFinal;
+            document.getElementById('galleryLabel').textContent = cfg.gallery;
+            document.getElementById('pPill').textContent = cfg.intro;
+            document.getElementById('builderCoverGif').src = getGif(type + '_cover');
+            // update preview gallery placeholders
+            const imgs = getDefImgs(type);
+            for (let i = 1; i <= 4; i++) {
+                if (!uploadedImgs[i]) {
+                    document.getElementById('gImg' + i).src = imgs[i - 1];
+                    document.getElementById('thumb' + i).src = imgs[i - 1];
+                }
+            }
+        }
+
+        // ── PREVIEW MODAL ──
+        function openPreview(themeId, event) {
+            event.stopPropagation();
+            const cfg = TYPE_CFG[curType];
+            const imgs = getDefImgs(curType);
+            const url = new URL(window.location.href.replace('builder.html', 'card.html'));
+            url.searchParams.set('theme', themeId);
+            url.searchParams.set('type', curType);
+            url.searchParams.set('intro', document.getElementById('inpIntro').value);
+            url.searchParams.set('spotify', document.getElementById('inpSpotify').value);
+            for (let i = 1; i <= 4; i++) url.searchParams.set('img' + i, uploadedImgs[i] || imgs[i - 1]);
+            url.searchParams.set('q', document.getElementById('inpQ').value);
+            document.getElementById('iframePreview').src = url.toString();
+            document.getElementById('previewModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('previewModal').style.display = 'none';
+            document.getElementById('iframePreview').src = '';
+        }
+
+        document.getElementById('inpIntro').addEventListener('input', e => {
+            document.getElementById('pPill').textContent = e.target.value;
+        });
+
+        // ── UPLOAD FOTO ──
+        async function compressImageToBase64(file, maxWidth = 800) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = e => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        let w = img.width, h = img.height;
+                        if (w > maxWidth) { h = Math.round(h * maxWidth / w); w = maxWidth; }
+                        canvas.width = w; canvas.height = h;
+                        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL('image/jpeg', 0.8));
+                    };
+                    img.onerror = reject;
+                    img.src = e.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        let isUploading = false;
+        async function handleUpload(event, index) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            // preview lokal dulu
+            const reader = new FileReader();
+            reader.onload = e => {
+                document.getElementById(`thumb${index}`).src = e.target.result;
+                document.getElementById(`gImg${index}`).src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+
+            const textEl = document.getElementById(`uploadText${index}`);
+            const payBtn = document.getElementById('payBtn');
+            textEl.textContent = "Uploading... ⏳"; textEl.style.color = "#f59e0b";
+            isUploading = true;
+            payBtn.textContent = 'Mohon tunggu... ⏳'; payBtn.style.opacity = '0.5';
+
+            try {
+                const b64 = await compressImageToBase64(file);
+                const form = new FormData();
+                form.append('image', b64.split(',')[1]);
+                const resp = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, { method: 'POST', body: form });
+                const data = await resp.json();
+                if (data.success) {
+                    uploadedImgs[index] = data.data.url;
+                    document.getElementById(`imgUrl${index}`).value = data.data.url;
+                    textEl.textContent = "Upload berhasil! ✅"; textEl.style.color = "#10b981";
+                } else throw new Error("API rejected");
+            } catch (err) {
+                console.error(err);
+                alert("Upload gagal! Pastikan AdBlock dimatikan.");
+                textEl.textContent = "Upload Gagal ❌"; textEl.style.color = "#ef4444";
+            } finally {
+                isUploading = false;
+                payBtn.textContent = '💳 BAYAR SEKARANG'; payBtn.style.opacity = '1';
+            }
+        }
+
+        // ── BAYAR ──
+        document.getElementById('payBtn').addEventListener('click', () => {
+            if (isUploading) return alert("Sabar, foto masih proses upload...");
+            const imgs = getDefImgs(curType);
+            const url = new URL(window.location.href.replace('builder.html', 'card.html'));
+            url.searchParams.set('theme', curTheme);
+            url.searchParams.set('type', curType);
+            url.searchParams.set('intro', document.getElementById('inpIntro').value);
+            url.searchParams.set('spotify', document.getElementById('inpSpotify').value);
+            for (let i = 1; i <= 4; i++) url.searchParams.set('img' + i, uploadedImgs[i] || imgs[i - 1]);
+            url.searchParams.set('q', document.getElementById('inpQ').value);
+            alert("Mengarahkan ke Pembayaran Pakasir...");
+            window.location.href = `https://app.pakasir.com/pay/${SERVICE_ID}?redirect_url=${encodeURIComponent(url.toString())}`;
+        });
+
+        // ── INIT ──
+        renderThemes();
+        pickType('bday', document.querySelector('.type-tab[data-type="bday"]'));
+    </script>
+</body>
+
+</html>

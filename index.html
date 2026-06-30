@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greetfy - Kartu Digital Interaktif Premium</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --red: #d32f2f;
+            --red-light: #fef2f2;
+            --red-mid: #fee2e2;
+            --dark: #0f172a;
+            --slate: #475569;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            overflow-x: hidden;
+            background: #fff;
+        }
+
+        .deco-bg-emoji {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            font-size: 2rem;
+            opacity: 0.06;
+            animation: floatBg 6s ease-in-out infinite;
+        }
+
+        .deco-bg-emoji:nth-child(1) {
+            top: 8%;
+            left: 4%;
+            animation-delay: 0s;
+        }
+
+        .deco-bg-emoji:nth-child(2) {
+            top: 25%;
+            right: 6%;
+            animation-delay: 1.2s;
+        }
+
+        .deco-bg-emoji:nth-child(3) {
+            top: 55%;
+            left: 2%;
+            animation-delay: 2.4s;
+        }
+
+        .deco-bg-emoji:nth-child(4) {
+            bottom: 18%;
+            right: 4%;
+            animation-delay: 3.6s;
+        }
+
+        .deco-bg-emoji:nth-child(5) {
+            top: 70%;
+            left: 48%;
+            animation-delay: 1.8s;
+        }
+
+        @keyframes floatBg {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg)
+            }
+
+            50% {
+                transform: translateY(-18px) rotate(8deg)
+            }
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid #fee2e2;
+            padding: 14px 0;
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-link {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.8rem;
+            color: #d32f2f;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .logo-dot {
+            width: 9px;
+            height: 9px;
+            background: #d32f2f;
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulseDot 2s infinite;
+        }
+
+        @keyframes pulseDot {
+
+            0%,
+            100% {
+                transform: scale(1)
+            }
+
+            50% {
+                transform: scale(1.6)
+            }
+        }
+
+        /* TICKER */
+        .ticker-wrap {
+            overflow: hidden;
+            background: #d32f2f;
+            padding: 13px 0;
+        }
+
+        .ticker-inner {
+            display: flex;
+            animation: tickRun 22s linear infinite;
+            white-space: nowrap;
+        }
+
+        .ticker-item {
+            padding: 0 28px;
+            color: white;
+            font-weight: 800;
+            font-size: 0.9rem;
+        }
+
+        .ticker-item::before {
+            content: '✦ ';
+        }
+
+        @keyframes tickRun {
+            from {
+                transform: translateX(0)
+            }
+
+            to {
+                transform: translateX(-50%)
+            }
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            background: #fff;
+            background-image: radial-gradient(circle at 20% 30%, #fef2f2 0%, transparent 50%), radial-gradient(circle at 80% 70%, #fff0f0 0%, transparent 40%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: repeating-linear-gradient(transparent, transparent 39px, rgba(211, 47, 47, 0.06) 39px, rgba(211, 47, 47, 0.06) 40px),
+                repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(211, 47, 47, 0.06) 39px, rgba(211, 47, 47, 0.06) 40px);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #fee2e2;
+            color: #d32f2f;
+            padding: 8px 22px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+            border: 1.5px solid #fca5a5;
+            animation: badgePop 0.5s ease;
+        }
+
+        @keyframes badgePop {
+            from {
+                transform: scale(0.8);
+                opacity: 0
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1
+            }
+        }
+
+        .hero-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: clamp(2.8rem, 7vw, 5.2rem);
+            color: #0f172a;
+            line-height: 1.05;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+        }
+
+        .hero-highlight {
+            color: #d32f2f;
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 0;
+            right: 0;
+            height: 7px;
+            background: #fca5a5;
+            border-radius: 3px;
+            z-index: -1;
+            transform: scaleX(0);
+            transform-origin: left;
+            animation: ulIn 0.8s 0.6s forwards ease;
+        }
+
+        @keyframes ulIn {
+            to {
+                transform: scaleX(1)
+            }
+        }
+
+        .hero-sub {
+            font-size: 1.2rem;
+            color: #475569;
+            max-width: 580px;
+            margin: 0 auto 45px;
+            line-height: 1.7;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-hero-p {
+            background: #d32f2f;
+            color: white;
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 10px 30px rgba(211, 47, 47, 0.4);
+            transition: all 0.3s;
+        }
+
+        .btn-hero-p:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(211, 47, 47, 0.5);
+        }
+
+        .btn-hero-o {
+            background: white;
+            border: 2px solid #e2e8f0;
+            color: #0f172a;
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .btn-hero-o:hover {
+            border-color: #d32f2f;
+            color: #d32f2f;
+            transform: translateY(-2px);
+        }
+
+        .hero-trust {
+            margin-top: 45px;
+            font-size: 0.9rem;
+            color: #94a3b8;
+            font-weight: 700;
+        }
+
+        .mini-cards {
+            margin-top: 55px;
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .mini-card {
+            width: 85px;
+            height: 105px;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            font-size: 2rem;
+            font-weight: 800;
+            font-family: 'Fredoka', sans-serif;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+            animation: mFloat 4s ease-in-out infinite;
+        }
+
+        .mini-card span {
+            font-size: 0.7rem;
+            font-family: 'Nunito';
+            font-weight: 700;
+        }
+
+        .mini-card:nth-child(1) {
+            background: #fce7f3;
+            color: #be185d;
+            transform: rotate(-5deg);
+            animation-delay: 0s;
+        }
+
+        .mini-card:nth-child(2) {
+            background: #fef9c3;
+            color: #ca8a04;
+            transform: rotate(2deg);
+            animation-delay: 0.5s;
+        }
+
+        .mini-card:nth-child(3) {
+            background: #dcfce7;
+            color: #15803d;
+            transform: rotate(-3deg);
+            animation-delay: 1s;
+        }
+
+        .mini-card:nth-child(4) {
+            background: #ede9fe;
+            color: #7c3aed;
+            transform: rotate(4deg);
+            animation-delay: 1.5s;
+        }
+
+        @keyframes mFloat {
+
+            0%,
+            100% {
+                transform-origin: center;
+                translate: 0 0
+            }
+
+            50% {
+                translate: 0 -12px
+            }
+        }
+
+        /* SECTIONS SHARED */
+        .section {
+            padding: 90px 20px;
+        }
+
+        .section-label {
+            text-align: center;
+            font-size: 0.82rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #d32f2f;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Fredoka', sans-serif;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            color: #0f172a;
+            margin-bottom: 12px;
+        }
+
+        .section-sub {
+            text-align: center;
+            color: #475569;
+            font-size: 1rem;
+            margin-bottom: 55px;
+            max-width: 540px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 600;
+            line-height: 1.7;
+        }
+
+        /* JENIS KARTU */
+        .card-types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+            gap: 22px;
+            max-width: 1050px;
+            margin: 0 auto;
+        }
+
+        .card-type-item {
+            border-radius: 24px;
+            padding: 40px 28px;
+            text-align: center;
+            border: 2px solid transparent;
+            text-decoration: none;
+            transition: all 0.35s;
+            display: block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-type-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+        }
+
+        .cti-birthday {
+            background: linear-gradient(135deg, #fef9c3, #fce7f3);
+        }
+
+        .cti-birthday:hover {
+            border-color: #be185d;
+        }
+
+        .cti-valentine {
+            background: linear-gradient(135deg, #fce7f3, #fef2f2);
+        }
+
+        .cti-valentine:hover {
+            border-color: #d32f2f;
+        }
+
+        .cti-graduation {
+            background: linear-gradient(135deg, #dcfce7, #eff6ff);
+        }
+
+        .cti-graduation:hover {
+            border-color: #15803d;
+        }
+
+        .cti-icon {
+            font-size: 3.5rem;
+            margin-bottom: 18px;
+            display: block;
+            animation: bounce 2.5s ease infinite;
+        }
+
+        .cti-icon:nth-of-type(1) {
+            animation-delay: 0s;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-10px)
+            }
+        }
+
+        .cti-name {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+        }
+
+        .cti-birthday .cti-name {
+            color: #be185d;
+        }
+
+        .cti-valentine .cti-name {
+            color: #d32f2f;
+        }
+
+        .cti-graduation .cti-name {
+            color: #15803d;
+        }
+
+        .cti-desc {
+            font-size: 0.9rem;
+            opacity: 0.75;
+            font-weight: 600;
+            line-height: 1.6;
+            color: #334155;
+        }
+
+        .cti-tag {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 5px 15px;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.7);
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: #334155;
+        }
+
+        /* FITUR */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 22px;
+            max-width: 1050px;
+            margin: 0 auto;
+        }
+
+        .feat-card {
+            padding: 32px 26px;
+            border-radius: 18px;
+            background: #f8fafc;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feat-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: #d32f2f;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s;
+            border-radius: 0 0 18px 18px;
+        }
+
+        .feat-card:hover {
+            border-color: #fee2e2;
+            background: #fef2f2;
+            transform: translateY(-5px);
+        }
+
+        .feat-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .feat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .feat-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.2rem;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .feat-desc {
+            color: #475569;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            font-weight: 600;
+        }
+
+        /* CARA KERJA */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 35px;
+            max-width: 950px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .step-num {
+            width: 62px;
+            height: 62px;
+            background: #d32f2f;
+            color: white;
+            border-radius: 50%;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+            box-shadow: 0 8px 20px rgba(211, 47, 47, 0.3);
+            position: relative;
+        }
+
+        .step-num::after {
+            content: '';
+            position: absolute;
+            inset: -5px;
+            border: 2px dashed #fca5a5;
+            border-radius: 50%;
+            animation: spinRing 9s linear infinite;
+        }
+
+        @keyframes spinRing {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        .step-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.15rem;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .step-desc {
+            color: #475569;
+            font-size: 0.9rem;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+
+        /* PRICING */
+        .pricing-wrap {
+            max-width: 430px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 26px;
+            padding: 48px 38px;
+            border: 3px solid #d32f2f;
+            position: relative;
+            box-shadow: 0 18px 55px rgba(211, 47, 47, 0.13);
+            text-align: center;
+        }
+
+        .pricing-badge-top {
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #d32f2f;
+            color: white;
+            padding: 6px 22px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.82rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 12px rgba(211, 47, 47, 0.35);
+        }
+
+        .pricing-price {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 3.8rem;
+            color: #0f172a;
+            line-height: 1;
+            margin: 24px 0 5px;
+        }
+
+        .pricing-price small {
+            font-size: 1.1rem;
+            color: #64748b;
+            font-family: 'Nunito';
+        }
+
+        .pricing-note {
+            color: #64748b;
+            margin-bottom: 32px;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .pricing-list {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 32px;
+        }
+
+        .pricing-list li {
+            padding: 10px 0;
+            font-size: 0.95rem;
+            color: #334155;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .pricing-list li:last-child {
+            border-bottom: none;
+        }
+
+        .pricing-list li::before {
+            content: '✨';
+            font-size: 1rem;
+        }
+
+        .pricing-list li {
+            animation: none;
+        }
+
+        .pricing-foot {
+            font-size: 0.78rem;
+            color: #94a3b8;
+            margin-top: 12px;
+        }
+
+        /* TESTI */
+        .testi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 22px;
+            max-width: 1000px;
+            margin: 50px auto 0;
+        }
+
+        .testi-card {
+            background: #f8fafc;
+            border-radius: 18px;
+            padding: 28px;
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s;
+        }
+
+        .testi-card:hover {
+            border-color: #fca5a5;
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(211, 47, 47, 0.08);
+        }
+
+        .testi-stars {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .testi-text {
+            color: #475569;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            font-weight: 600;
+            font-style: italic;
+            margin-bottom: 18px;
+        }
+
+        .testi-author {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .testi-av {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            background: #fee2e2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .testi-name {
+            font-weight: 800;
+            color: #0f172a;
+            font-size: 0.87rem;
+        }
+
+        .testi-loc {
+            font-size: 0.77rem;
+            color: #94a3b8;
+        }
+
+        /* CTA */
+        .cta-wrap {
+            padding: 110px 20px;
+            text-align: center;
+            background: #0f172a;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-wrap::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(211, 47, 47, 0.28), transparent 60%);
+        }
+
+        .cta-wrap>* {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.8rem);
+            color: white;
+            margin-bottom: 18px;
+        }
+
+        .cta-sub {
+            color: #94a3b8;
+            font-size: 1.05rem;
+            margin-bottom: 42px;
+            max-width: 480px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 600;
+        }
+
+        /* FOOTER */
+        .footer-wrap {
+            padding: 35px 20px;
+            text-align: center;
+            background: white;
+            border-top: 1px solid #e2e8f0;
+            color: #94a3b8;
+            font-weight: 700;
+        }
+
+        .foot-links {
+            display: flex;
+            gap: 22px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .foot-links a {
+            color: #64748b;
+            text-decoration: none;
+            font-size: 0.88rem;
+            transition: color 0.2s;
+        }
+
+        .foot-links a:hover {
+            color: #d32f2f;
+        }
+
+        /* SHARED */
+        .btn {
+            padding: 13px 30px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-red {
+            background: #d32f2f;
+            color: white;
+            box-shadow: 0 8px 20px rgba(211, 47, 47, 0.3);
+        }
+
+        .btn-red:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(211, 47, 47, 0.4);
+        }
+
+        .btn-white {
+            background: white;
+            color: #0f172a;
+        }
+
+        .btn-white:hover {
+            transform: translateY(-2px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* REVEAL */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.6s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .bg-light {
+            background: #f8fafc;
+        }
+
+        .bg-grid {
+            background: #fff;
+            background-image: radial-gradient(circle at 20% 70%, #fef2f2 0%, transparent 45%), radial-gradient(circle at 80% 20%, #fff0f0 0%, transparent 35%);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="deco-bg-emoji">💌</div>
+    <div class="deco-bg-emoji">🎂</div>
+    <div class="deco-bg-emoji">💕</div>
+    <div class="deco-bg-emoji">🎓</div>
+    <div class="deco-bg-emoji">✨</div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo" style="display:flex; align-items:center; gap:10px;">
+                <img src="assets/img/logo-dummy.jpg" alt="Greetfy Logo"
+                    style="width:48px; height:48px; border-radius:12px; object-fit:contain;"
+                    onerror="this.style.display='none'">
+                Greetfy
+            </a>
+            <div style="display:flex;gap:12px;align-items:center;">
+                <a href="#cara-kerja" style="text-decoration:none;color:#64748b;font-weight:700;font-size:0.9rem;">Cara
+                    Kerja</a>
+                <a href="#harga" style="text-decoration:none;color:#64748b;font-weight:700;font-size:0.9rem;">Harga</a>
+                <a href="builder.html" class="btn btn-red" style="font-size:0.88rem;padding:9px 20px;">Buat Kartu 🚀</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- TICKER -->
+    <div class="ticker-wrap">
+        <div class="ticker-inner">
+            <span class="ticker-item">Kartu Ulang Tahun</span>
+            <span class="ticker-item">Kartu Valentine</span>
+            <span class="ticker-item">Kartu Wisuda</span>
+            <span class="ticker-item">Spotify Integration</span>
+            <span class="ticker-item">Animasi Confetti</span>
+            <span class="ticker-item">Tombol No yang Kabur</span>
+            <span class="ticker-item">Kartu Ulang Tahun</span>
+            <span class="ticker-item">Kartu Valentine</span>
+            <span class="ticker-item">Kartu Wisuda</span>
+            <span class="ticker-item">Spotify Integration</span>
+            <span class="ticker-item">Animasi Confetti</span>
+            <span class="ticker-item">Tombol No yang Kabur</span>
+        </div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">✨ Greetfy Premium Sudah Hadir</div>
+            <h1 class="hero-title">Ucapkan Selamat<br>dengan <span class="hero-highlight">Cara Spesial.</span></h1>
+            <p class="hero-sub">Berhenti kirim pesan teks yang membosankan. Buat kartu digital interaktif 4 halaman
+                dengan kenangan indah, lagu Spotify favorit, dan momen yang tak terlupakan.</p>
+            <div class="hero-btns">
+                <a href="builder.html" class="btn-hero-p">🎨 Buat Kartumu Sekarang</a>
+                <a href="#jenis-kartu" class="btn-hero-o">Lihat Jenis Kartu</a>
+            </div>
+            <div class="hero-trust">🌍 Dipercaya oleh 10.000+ pengguna di Indonesia</div>
+            <div class="mini-cards">
+                <div class="mini-card">🎂<span>Birthday</span></div>
+                <div class="mini-card">💕<span>Valentine</span></div>
+                <div class="mini-card">🎓<span>Wisuda</span></div>
+                <div class="mini-card">💌<span>Custom</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JENIS KARTU -->
+    <section class="section bg-light reveal" id="jenis-kartu">
+        <div class="container">
+            <p class="section-label">Jenis Kartu</p>
+            <h2 class="section-title">Pilih Momen Spesialmu</h2>
+            <p class="section-sub">Setiap kartu dirancang khusus sesuai momennya — dari desain hingga animasi GIF-nya.
+            </p>
+            <div class="card-types-grid">
+                <a href="builder.html?type=birthday" class="card-type-item cti-birthday">
+                    <span class="cti-icon">🎂</span>
+                    <h3 class="cti-name">Kartu Ulang Tahun</h3>
+                    <p class="cti-desc">Desain meriah dengan balon, kue, dan confetti. Buat dia ngerasa spesial banget
+                        di harinya!</p>
+                    <span class="cti-tag">🎉 Festive & Fun</span>
+                </a>
+                <a href="builder.html?type=valentine" class="card-type-item cti-valentine">
+                    <span class="cti-icon">💕</span>
+                    <h3 class="cti-name">Kartu Valentine</h3>
+                    <p class="cti-desc">Romantis abis dengan efek hati melayang. Lengkap dengan tombol "Tidak" yang
+                        selalu kabur!</p>
+                    <span class="cti-tag">💖 Romantic Vibes</span>
+                </a>
+                <a href="builder.html?type=graduation" class="card-type-item cti-graduation">
+                    <span class="cti-icon">🎓</span>
+                    <h3 class="cti-name">Kartu Wisuda</h3>
+                    <p class="cti-desc">Rayakan perjuangan dan pencapaian mereka dengan kartu wisuda yang penuh
+                        kebanggaan.</p>
+                    <span class="cti-tag">🏆 Achievement Mode</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FITUR -->
+    <section class="section bg-grid reveal">
+        <div class="container">
+            <p class="section-label">Fitur Unggulan</p>
+            <h2 class="section-title">Semua yang Bikin Mereka Senyum</h2>
+            <p class="section-sub">Dirancang dengan animasi berkualitas tinggi dan interaksi mulus yang dijamin bikin
+                berkesan.</p>
+            <div class="features-grid">
+                <div class="feat-card"><span class="feat-icon">📖</span>
+                    <h3 class="feat-title">Mode Cerita 4 Langkah</h3>
+                    <p class="feat-desc">Ajak mereka dalam perjalanan. Dari pembuka yang imut, galeri kenangan, sampai
+                        pertanyaan pamungkas.</p>
+                </div>
+                <div class="feat-card"><span class="feat-icon">🎵</span>
+                    <h3 class="feat-title">Integrasi Spotify</h3>
+                    <p class="feat-desc">Atur suasana otomatis. Sisipkan lagu spesialmu langsung ke dalam kartu hanya
+                        dengan Track ID.</p>
+                </div>
+                <div class="feat-card"><span class="feat-icon">🏃‍♂️</span>
+                    <h3 class="feat-title">Tombol "Tidak" yang Kabur</h3>
+                    <p class="feat-desc">Garansi 100% success rate. Tombol "Tidak" otomatis kabur setiap kali dicoba
+                        diklik!</p>
+                </div>
+                <div class="feat-card"><span class="feat-icon">🎨</span>
+                    <h3 class="feat-title">Tema Premium</h3>
+                    <p class="feat-desc">Ganti vibe seketika. Pilih antara Picnic Lucu, Midnight Dark, atau Vintage
+                        Retro.</p>
+                </div>
+                <div class="feat-card"><span class="feat-icon">⚡</span>
+                    <h3 class="feat-title">Link Langsung Jadi</h3>
+                    <p class="feat-desc">Tanpa coding, tanpa hosting. Buat URL kustom instan dan kirim via WhatsApp atau
+                        DM.</p>
+                </div>
+                <div class="feat-card"><span class="feat-icon">📱</span>
+                    <h3 class="feat-title">Optimal untuk Mobile</h3>
+                    <p class="feat-desc">Tampil sempurna di semua perangkat. Animasi halus dan elemen interaktif untuk
+                        layar sentuh.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CARA KERJA -->
+    <section class="section reveal" id="cara-kerja" style="background:linear-gradient(180deg,#fff,#fef2f2 50%,#fff);">
+        <div class="container">
+            <p class="section-label">Cara Kerja</p>
+            <h2 class="section-title">Buat Kartu dalam 3 Menit</h2>
+            <p class="section-sub">Prosesnya gampang banget, bahkan yang gaptek pun bisa!</p>
+            <div class="steps-grid">
+                <div>
+                    <div class="step-num">1</div>
+                    <h3 class="step-title">Pilih Tema & Jenis</h3>
+                    <p class="step-desc">Pilih jenis kartumu (birthday/valentine/wisuda) dan tema visual yang cocok sama
+                        seleramu.</p>
+                </div>
+                <div>
+                    <div class="step-num">2</div>
+                    <h3 class="step-title">Tambahkan Sentuhan Spesial</h3>
+                    <p class="step-desc">Upload foto kenangan, tulis pesan dari hati, dan sambungkan lagu Spotify
+                        favoritmu.</p>
+                </div>
+                <div>
+                    <div class="step-num">3</div>
+                    <h3 class="step-title">Bayar & Bagikan</h3>
+                    <p class="step-desc">Selesaikan pembayaran cepat dan langsung dapat link permanen yang bisa dishare
+                        kapan saja.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="section bg-light reveal" id="harga">
+        <div class="container">
+            <p class="section-label">Harga</p>
+            <h2 class="section-title">Sederhana & Transparan</h2>
+            <p class="section-sub">Tidak ada langganan. Tidak ada biaya tersembunyi. Bayar per kartu yang kamu buat.</p>
+            <div class="pricing-wrap">
+                <div class="pricing-card">
+                    <div class="pricing-badge-top">🌟 Bayar Per Kartu</div>
+                    <div class="pricing-price">Rp 15k<small>/link</small></div>
+                    <p class="pricing-note">Untuk satu momen spesial yang tak terlupakan.</p>
+                    <ul class="pricing-list">
+                        <li>Akses ke Semua Tema Premium</li>
+                        <li>Upload hingga 4 Foto Resolusi Tinggi</li>
+                        <li>Pemutar Musik Spotify Terintegrasi</li>
+                        <li>Tombol "Tidak" yang Kabur Viral</li>
+                        <li>Animasi Confetti Interaktif</li>
+                        <li>Link Aktif Selamanya (Tidak Kedaluwarsa)</li>
+                    </ul>
+                    <a href="builder.html" class="btn btn-red"
+                        style="width:100%;padding:17px;font-size:1.05rem;justify-content:center;box-shadow:none;">Buat
+                        Kartu Sekarang 🎨</a>
+                    <p class="pricing-foot">Pembayaran aman via QRIS & Transfer Bank.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONI -->
+    <section class="section bg-grid reveal">
+        <div class="container">
+            <p class="section-label">Kata Mereka</p>
+            <h2 class="section-title">Ribuan Senyum Sudah Tercipta</h2>
+            <div class="testi-grid">
+                <div class="testi-card">
+                    <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testi-text">"Kirim kartu ulang tahun ke pacar pakai Greetfy, dia langsung video call
+                        nangis terharu. Worth it banget!"</p>
+                    <div class="testi-author">
+                        <div class="testi-av">👩</div>
+                        <div>
+                            <div class="testi-name">Sarah K.</div>
+                            <div class="testi-loc">Jakarta Selatan</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testi-card">
+                    <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testi-text">"Pake buat nembak gebetan waktu wisuda, langsung ditembak balik! Greetfy =
+                        senjata rahasia para jomblo."</p>
+                    <div class="testi-author">
+                        <div class="testi-av">👦</div>
+                        <div>
+                            <div class="testi-name">Rizky A.</div>
+                            <div class="testi-loc">Bandung</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testi-card">
+                    <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testi-text">"Tombol 'Tidak' yang kabur itu genius banget! Adekku ketawa abis waktu nyoba.
+                        Momen paling gokil!"</p>
+                    <div class="testi-author">
+                        <div class="testi-av">👧</div>
+                        <div>
+                            <div class="testi-name">Dinda P.</div>
+                            <div class="testi-loc">Surabaya</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-wrap">
+        <h2 class="cta-title">Siap Bikin Momen Tak Terlupakan?</h2>
+        <p class="cta-sub">Bergabung dengan ribuan orang yang sudah upgrade ucapan digital mereka. Kurang dari 3 menit!
+        </p>
+        <a href="builder.html" class="btn btn-white" style="font-size:1.1rem;padding:17px 42px;">Buat Kartumu Sekarang
+            🚀</a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer-wrap">
+        <div class="foot-links">
+            <a href="index.html">Beranda</a>
+            <a href="builder.html">Buat Kartu</a>
+            <a href="#harga">Harga</a>
+            <a href="#cara-kerja">Cara Kerja</a>
+        </div>
+        <p>© 2026 Greetfy. Dibuat dengan 💖 di Indonesia.</p>
+    </footer>
+
+    <script>
+        const reveals = document.querySelectorAll('.reveal');
+        const obs = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }) }, { threshold: 0.08 });
+        reveals.forEach(r => obs.observe(r));
+    </script>
+</body>
+
+</html>
